@@ -34,9 +34,9 @@ if test "${OPT_REINSTALL}" == "1"; then
   # codex
   sudo pacman -S --noconfirm openai-codex
   # cc-switch
-  paru -S --noconfirm cc-switch-bin
+  # paru -S --noconfirm cc-switch-bin
   # claude code
-  paru -S --noconfirm claude-code
+  # paru -S --noconfirm claude-code
   # antigravity cli
   # paru -S --noconfirm antigravity-cli
 fi
