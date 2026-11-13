@@ -24,6 +24,7 @@
     ],
     // Modules configuration
     "hyprland/workspaces": {
+        "tooltip": false,
         "disable-scroll": true,
         "all-outputs": true,
         "warp-on-scroll": false,
