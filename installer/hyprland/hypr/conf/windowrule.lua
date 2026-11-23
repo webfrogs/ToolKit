@@ -23,7 +23,7 @@ hl.window_rule({
 hl.window_rule({
   name = "pin web browser to workspace 2",
   match = {
-    class = "^(google-chrome|brave-browser)$"
+    class = "^(brave-browser)$"
   },
   workspace = 2,
 })
