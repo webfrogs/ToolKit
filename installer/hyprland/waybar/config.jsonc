@@ -16,7 +16,7 @@
         "power-profiles-daemon",
         "custom/resources",
         "custom/disk",
-        "backlight",
+        "custom/backlight",
         "battery",
         "battery#bat2",
         "tray",
@@ -81,8 +81,14 @@
         "tooltip": true,
         "restart-interval": 5
     },
-    "backlight": {
-        "format": "{percent}% {icon}",
+    "custom/backlight": {
+        "exec": "brightnessctl --class=backlight --machine-readable info 2>/dev/null | awk -F, '$4 ~ /^[0-9]+%$/ { printf \"{\\\"percentage\\\":%d}\\n\", $4; exit }'",
+        "return-type": "json",
+        "interval": 2,
+        "format": "{percentage}% {icon}",
+        "tooltip-format": "{percentage}%",
+        "on-scroll-up": "brightnessctl --class=backlight set 1%+",
+        "on-scroll-down": "brightnessctl --class=backlight --min-value=1 set 1%-",
         "format-icons": ["", "", "", "", "", "", "", "", ""]
     },
     "battery": {

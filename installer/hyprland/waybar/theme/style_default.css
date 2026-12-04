@@ -84,7 +84,7 @@ button:hover {
 #custom-resources,
 #disk,
 #temperature,
-#backlight,
+#custom-backlight,
 #network,
 #pulseaudio,
 #wireplumber,
@@ -187,7 +187,7 @@ label:focus {
     background-color: #964B00;
 }
 
-#backlight {
+#custom-backlight {
     background-color: #90b1b1;
 }
 
