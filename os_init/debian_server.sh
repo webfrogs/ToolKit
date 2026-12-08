@@ -56,7 +56,7 @@ fi
 if test "${OPT_NO_CN_MIRROR}" != "1"; then
   case "${VERSION_CODENAME}" in
     trixie | bookworm)
-      cat /dev/null | tee /etc/apt/sources.list > /dev/null
+      cat /dev/null | sudo tee /etc/apt/sources.list > /dev/null
       sudo tee /etc/apt/sources.list.d/debian.sources >/dev/null <<EOF
 Types: deb
 URIs: https://mirrors.tuna.tsinghua.edu.cn/debian
