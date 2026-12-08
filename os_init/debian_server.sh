@@ -80,6 +80,27 @@ fi
 sudo apt update
 sudo apt upgrade
 
+if test -n "${http_proxy:-}"; then
+  printf 'Save the current http_proxy as system-wide http_proxy and https_proxy? [y/N] '
+  if IFS= read -r save_proxy && test "${save_proxy}" = "y"; then
+    case "${http_proxy}" in
+      *'"'* | *'
+'*)
+        echo '[ERROR] The proxy value contains a double quote or newline. Use a URL-encoded proxy value.' >&2
+        ;;
+      *)
+        if sudo test -f /etc/environment; then
+          sudo sed -i \
+            -e '/^[[:space:]]*\(export[[:space:]]\+\)\?\(http_proxy\|https_proxy\)[[:space:]]*=/d' \
+            -e '$a\' /etc/environment
+        fi
+        printf 'http_proxy="%s"\nhttps_proxy="%s"\n' "${http_proxy}" "${http_proxy}" |
+          sudo tee -a /etc/environment >/dev/null
+        ;;
+    esac
+  fi
+fi
+
 sudo apt install -y \
   vim \
   wireguard \
