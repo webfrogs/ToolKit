@@ -4,7 +4,8 @@ local mainMod     = "ALT"
 ---------------------
 local terminal    = "kitty"
 local fileManager = "thunar"
-local menu        = "fuzzel"
+-- local menu        = "fuzzel"
+local menu        = "hyprlauncher"
 local webBrowser  = "brave"
 
 -- doc: https://wiki.hypr.land/Configuring/Basics/Binds/

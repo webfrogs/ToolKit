@@ -28,7 +28,7 @@ if test "${installNeed}" = "y"; then
 	if test -x "$(command -v pacman)"; then
     sudo pacman -Syy
     sudo pacman -S --noconfirm \
-      hyprland hyprlock hyprpicker hyprpaper \
+      hyprland hyprlock hyprpicker hyprpaper hyprlauncher \
       xorg-xwayland xorg-xlsclients xorg-xrdb \
       hyprpolkitagent \
       xdg-desktop-portal-hyprland wireplumber xdg-desktop-portal-wlr \
