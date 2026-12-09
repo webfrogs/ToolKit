@@ -87,7 +87,7 @@ sudo apt install -y \
   wireguard \
   net-tools dnsmasq tcpdump \
   bpftool \
-  make htop zsh
+  make htop
 
 sudo timedatectl set-timezone Asia/Shanghai
 
