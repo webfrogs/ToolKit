@@ -3,31 +3,6 @@ set -e
 
 cd $(dirname $0)
 
-if test $# -gt 0; then
-  ARGS=$(getopt -o '' --long no-cn-mirror -n "$(basename "$0")" -- "$@")
-  if test $? != 0; then
-    echo "ERROR! $(basename "$0") options error"
-    exit 1
-  fi
-  eval set -- "${ARGS}"
-  while true; do
-    case "$1" in
-      --no-cn-mirror)
-        OPT_NO_CN_MIRROR="1"
-        shift
-        ;;
-      --)
-        shift
-        break
-        ;;
-      *)
-        echo "ERROR! command options handle failed"
-        exit 1
-        ;;
-    esac
-  done
-fi
-
 if test "$(uname -s)" != "Linux"; then
   echo "[ERROR] Current OS is not Linux"
   exit 1
@@ -53,7 +28,34 @@ if test ! -x "$(command -v apt)"; then
   exit 1
 fi
 
-if test "${OPT_NO_CN_MIRROR}" != "1"; then
+if test -n "${http_proxy:-}"; then
+  printf 'Save the current http_proxy as system-wide http_proxy and https_proxy? [y/N] '
+  if IFS= read -r save_proxy && test "${save_proxy}" = "y"; then
+    case "${http_proxy}" in
+      *'"'* | *'
+'*)
+        echo '[ERROR] The proxy value contains a double quote or newline. Use a URL-encoded proxy value.' >&2
+        ;;
+      *)
+        if sudo test -f /etc/environment; then
+          sudo sed -i \
+            -e '/^[[:space:]]*\(export[[:space:]]\+\)\?\(http_proxy\|https_proxy\)[[:space:]]*=/d' \
+            -e '$a\' /etc/environment
+        fi
+        printf 'http_proxy="%s"\nhttps_proxy="%s"\n' "${http_proxy}" "${http_proxy}" |
+          sudo tee -a /etc/environment >/dev/null
+        ;;
+    esac
+  fi
+fi
+
+use_cn_mirror=0
+printf 'Use CN mirrors to install software? [y/N] '
+if IFS= read -r use_cn_proxy && test "${use_cn_proxy}" = "y"; then
+  use_cn_mirror=1
+fi
+
+if test "${use_cn_mirror}" = "1"; then
   case "${VERSION_CODENAME}" in
     trixie | bookworm)
       cat /dev/null | sudo tee /etc/apt/sources.list > /dev/null
@@ -80,27 +82,6 @@ fi
 sudo apt update
 sudo apt upgrade
 
-if test -n "${http_proxy:-}"; then
-  printf 'Save the current http_proxy as system-wide http_proxy and https_proxy? [y/N] '
-  if IFS= read -r save_proxy && test "${save_proxy}" = "y"; then
-    case "${http_proxy}" in
-      *'"'* | *'
-'*)
-        echo '[ERROR] The proxy value contains a double quote or newline. Use a URL-encoded proxy value.' >&2
-        ;;
-      *)
-        if sudo test -f /etc/environment; then
-          sudo sed -i \
-            -e '/^[[:space:]]*\(export[[:space:]]\+\)\?\(http_proxy\|https_proxy\)[[:space:]]*=/d' \
-            -e '$a\' /etc/environment
-        fi
-        printf 'http_proxy="%s"\nhttps_proxy="%s"\n' "${http_proxy}" "${http_proxy}" |
-          sudo tee -a /etc/environment >/dev/null
-        ;;
-    esac
-  fi
-fi
-
 sudo apt install -y \
   vim \
   wireguard \
@@ -111,9 +92,8 @@ sudo apt install -y \
 sudo timedatectl set-timezone Asia/Shanghai
 
 ../configs/git/config.sh
-../installer/fzf/install.sh
-if test "${OPT_NO_CN_MIRROR}" = "1"; then
-  ../installer/docker/install.sh
-else
+if test "${use_cn_mirror}" = "1"; then
   ../installer/docker/install.sh --cn-mirror
+else
+  ../installer/docker/install.sh
 fi
