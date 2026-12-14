@@ -86,10 +86,15 @@ sudo apt install -y \
   vim \
   wireguard \
   net-tools dnsmasq tcpdump \
+  jq \
   bpftool \
   make htop
 
 sudo timedatectl set-timezone Asia/Shanghai
+
+if systemctl is-enabled --quiet tmp.mount; then
+  sudo systemctl mask tmp.mount
+fi
 
 ../configs/git/config.sh
 if test "${use_cn_mirror}" = "1"; then
