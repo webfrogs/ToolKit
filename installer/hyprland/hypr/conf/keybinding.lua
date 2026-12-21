@@ -23,6 +23,7 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(webBrowser))
 hl.bind(mainMod .. " + P", hl.dsp.workspace.toggle_special("magic"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.move({ workspace = 'special:magic' }))
 
 
 -- # screenshot
