@@ -164,8 +164,6 @@
         "lock": "hyprlock",
         "shutdown": "poweroff",
         "reboot": "reboot"
-        // "suspend": "systemctl suspend",
-        // "hibernate": "systemctl hibernate"
       }
     }
 }

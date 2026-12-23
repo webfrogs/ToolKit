@@ -129,6 +129,14 @@ button.special.active {
   color: @text-primary;
 }
 
+#custom-resources.warning {
+  color: @accent-secondary;
+}
+
+#custom-resources.critical {
+  color: @urgent;
+}
+
 /* ----- 蓝牙 ----- */
 #bluetooth {
   color: @accent-primary;

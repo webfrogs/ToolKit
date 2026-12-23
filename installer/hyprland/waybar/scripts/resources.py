@@ -28,6 +28,15 @@ def gib(kib):
     return f'{kib / 1024 / 1024:.2f} GiB'
 
 
+def resource_class(cpu_percent, memory_percent):
+    peak = max(cpu_percent, memory_percent)
+    if peak >= 95:
+        return 'critical'
+    if peak >= 85:
+        return 'warning'
+    return 'normal'
+
+
 def main():
     model = next(
         (line.split(':', 1)[1].strip()
@@ -58,6 +67,7 @@ def main():
         )
         print(json.dumps({
             'text': '󰍛',
+            'class': resource_class(usage, percent),
             'tooltip': tooltip,
         }, ensure_ascii=False), flush=True)
 
