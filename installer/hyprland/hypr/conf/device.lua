@@ -6,9 +6,6 @@ local xresources
 if config.hostname == "carl-archlinux" then
   monitor = "default"
   xresources = "4k"
-elseif config.hostname == "carl-x1mini-arch" then
-  monitor = "x1mini"
-  xresources = "4k"
 elseif config.hostname == "carl-x1-arch" then
   monitor = "x1"
   xresources = "4k"
